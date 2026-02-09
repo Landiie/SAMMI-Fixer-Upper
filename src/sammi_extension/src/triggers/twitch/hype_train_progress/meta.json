@@ -1,0 +1,6 @@
+{
+  "testTriggerName": "Twitch - Hype Train: Progress",
+  "sammiTriggerType": 17,
+  "twitchSubType": "channel.hype_train.progress",
+  "twitchSubVersion": "2"
+}

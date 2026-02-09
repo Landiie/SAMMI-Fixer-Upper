@@ -1,0 +1,6 @@
+{
+  "testTriggerName": "Twitch - Follow",
+  "sammiTriggerType": 6,
+  "twitchSubType": "channel.follow",
+  "twitchSubVersion": "2"
+}

@@ -1,0 +1,4 @@
+out
+node_modules
+.env
+hype_train_data

@@ -1,0 +1,374 @@
+<style>
+  .fixerupper-tab-content {
+    background-color: #1e234b;
+  }
+  .fixerupper-settings-option {
+    margin-bottom: 1rem;
+  }
+  .fixerupper-ext-header {
+    display: flex;
+  }
+  .fixerupper-ext-header img {
+    object-fit: contain;
+  }
+  .fixerupper-ext-header-aside {
+    margin-left: 1rem;
+  }
+  .fixerupper-ext-header-aside div {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .fixerupper-new-version-alert {
+    display: none;
+    gap: 1rem;
+    align-items: center;
+  }
+  .fixerupper-new-version-alert h4 {
+    margin: 0;
+  }
+</style>
+
+<!-- Modal -->
+<div
+  class="modal fade"
+  id="fixerupper-new-version-modal"
+  tabindex="-1"
+  aria-labelledby="fixerupperNewVersionModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="fixerupperNewVersionModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">...</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <a type="button" class="fixerupper-link btn btn-primary" href="https://landie.land/shop/sammi-extensions/fixer-upper">Go to Download (middle click!)</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fixerupper-ext-header">
+  <img width="80" src="https://landie.land/assets/images/sammi-extensions/fixer-upper/cover_bridge.png" alt="" />
+  <div class="fixerupper-ext-header-aside">
+    <div>
+      <h1>Fixer Upper</h1>
+      <small>1.0.0</small>
+    </div>
+    <h4>
+      By <a class="fixerupper-link" href="https://landie.land">Landie</a>
+      <small style="color: gray"
+        >middle click to open, please consider
+        <a class="fixerupper-link" href="https://ko-fi.com/landie">supporting me!!</a> 💚</small
+      >
+    </h4>
+    <p>Improve/Override SAMMI features for a stable experience.</p>
+  </div>
+</div>
+
+<div class="fixerupper-new-version-alert alert alert-warning" role="alert">
+  <h4 class="alert-heading">New Update Available!</h4>
+  <!-- Button trigger modal -->
+  <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#fixerupper-new-version-modal">
+    View Details
+  </button>
+</div>
+
+<ul class="nav nav-pills" id="pills-tab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link active fixerupperTab"
+      id="fixerupper-statusindicators-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#fixerupper-statusindicators"
+      type="button"
+      role="tab"
+    >
+      Status Indicators
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link fixerupperTab"
+      id="fixerupper-testtriggers-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#fixerupper-testtriggers"
+      type="button"
+      role="tab"
+    >
+      Test Triggers
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link fixerupperTab"
+      id="fixerupper-settings-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#fixerupper-settings"
+      type="button"
+      role="tab"
+    >
+      Settings
+    </button>
+  </li>
+</ul>
+<div class="tab-content fixerupper-tab-content">
+  <div class="tab-pane fade show active" id="fixerupper-statusindicators" role="tabpanel">
+    <div class="fixerupper-statusindicator-eventsub">
+      <svg
+        id="toclient_circle"
+        xmlns="http://www.w3.org/2000/svg"
+        width="16"
+        height="16"
+        fill="red"
+        class="bi bi-circle-fill me-1"
+        viewBox="0 0 16 16"
+      >
+        <circle cx="8" cy="8" r="8"></circle>
+      </svg>
+      <span>Twitch EventSub</span>
+    </div>
+  </div>
+  <div class="tab-pane fade" id="fixerupper-testtriggers" role="tabpanel">
+    <div class="form-group">
+      <label>Trigger Type:</label>
+      <select name="Test Triggers" class="fixerupper-testtriggers-select form-select mb-3">
+        <!--[FixerUpperTestTriggers]-->
+      </select>
+    </div>
+    <div class="fixerupper-testtriggers-content" style="display: none">
+      <!--[FixerUpperTestTriggerForms]-->
+
+      <!-- <form class="fixerupper-testtriggers-form" data-testtrigger="twitch_follow">
+        <div class="form-group">
+          <label for="type">Username:</label>
+          <input type="text" class="form-control" placeholder="Leave blank for random username!" />
+        </div>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form> -->
+    </div>
+  </div>
+  <div class="tab-pane fade" id="fixerupper-settings" role="tabpanel">
+    <div class="fixerupper-settings-option" data-settings-option="reset_main_twitch_eventsub_account">
+      <button class="btn btn-primary">Re-detect Main Twitch Account</button>
+      <small
+        >Click this if you changed your main listening twitch account to another account. SAMMI must already be
+        connected to the bridge.</small
+      >
+    </div>
+    <div class="fixerupper-settings-option" data-settings-option="self_destruct">
+      <button class="btn btn-primary">Self Destruct (real)</button>
+    </div>
+    <div class="fixerupper-settings-option" data-settings-option="post_twitch_analytics">
+      <input type="checkbox" />
+      <label>Post Twitch Analytics</label>
+      <small
+        >Sends eventsub notification data based on permitted opt-in events. Extremely helpful to gather real info
+        instead of outdated examples from Twitch's documentation for swift updates! Please only enable if you are
+        comfortable sharing personally identifiable twitch event data with me. This data is sent to a custom made
+        private discord server for analysis. I do not share your information with third parties, and only allow you to
+        send public info (no twitch whispers, etc).</small
+      >
+    </div>
+    <div class="fixerupper-settings-option" data-settings-option="post_twitch_analytics_events">
+      <!-- <div>
+        <input type="checkbox" />
+        <label>some.event</label>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-info mt-3" role="alert">
+  <h4 class="alert-heading">Need help?</h4>
+  <p>
+    Please make sure to check out the
+    <a class="fixerupper-link" href="https://landie.land/shop/sammi-extensions/fixer-upper/documentation/"
+      >Documentation</a
+    >
+    (middle click to open)!
+  </p>
+</div>
+
+<script>
+  window.addEventListener("DOMContentLoaded", async () => {
+    // const extTitle = "[FixerUpperExtensionTitle]";
+    // const extTagline = "[FixerUpperExtensionTagline]";
+    const extVersion = "1.0.0";
+
+    versionCheck();
+
+    let testTriggersActiveForm = "twitch_follow";
+    const testTriggersSelect = document.querySelector(".fixerupper-testtriggers-select");
+    const testTriggersForm = document.querySelector(".fixerupper-testtriggers-form");
+    const testTriggersForms = document.querySelectorAll(".fixerupper-testtriggers-form");
+    const testTriggersContent = document.querySelector(".fixerupper-testtriggers-content");
+    const settingsOptions = document.querySelectorAll(".fixerupper-settings-option");
+    const links = document.querySelectorAll(".fixerupper-link");
+
+    toggleForm(testTriggersActiveForm);
+
+    for (const option of settingsOptions) {
+      option.addEventListener("click", async (e) => {
+        console.log(e);
+        console.log(e.target.parentNode.dataset.settingsOption);
+        switch (e.target.parentNode.dataset.settingsOption) {
+          case "reset_main_twitch_eventsub_account": {
+            if (e.target.nodeName.toLowerCase() !== "button") break;
+            try {
+              SAMMI.saveIni(fixerupperData.INI_DATA_PATH, "settings", "user_event_account_id", "", "string");
+              alert("[FixerUpper]\n\nReset! Refresh your SAMMI Bridge to prompt for a new main twitch account.");
+            } catch (e) {
+              alert("[FixerUpper]\n\nFailed. Is SAMMI connected to the bridge? No action taken.");
+            }
+            break;
+          }
+          case "self_destruct": {
+            SAMMI.openURL("https://youtu.be/dQw4w9WgXcQ?si=ueIvig7Z9eny-HRK");
+            break;
+          }
+          case "post_twitch_analytics": {
+            if (e.target.nodeName.toLowerCase() !== "input" || e.target.type !== "checkbox") break;
+            fixerupperTogglePostAnalyticsTwitchEvents(e.target.checked);
+            fixerupperData.settings.analytics.twitch.enabled = e.target.checked;
+            const [save, saveErr] = await fixerupperAttempt(
+              SAMMI.saveIni(
+                fixerupperData.INI_DATA_PATH,
+                "settings",
+                "post_twitch_analytics",
+                e.target.checked ? 1 : 0,
+                "number",
+              ),
+            );
+            if (saveErr) throw new Error("Failed to save post_twitch_analytics");
+            break;
+          }
+          case "post_twitch_analytics_events": {
+            if (e.target.nodeName.toLowerCase() !== "input" || e.target.type !== "checkbox") break;
+            const event = e.target.dataset.twitchAnalyticsEvent;
+            const eventStatus = e.target.checked;
+            if (eventStatus) {
+              const index = fixerupperData.settings.analytics.twitch.permittedEvents.indexOf(event);
+              if (index > -1) {
+                console.error(`event "${event}" already in permittedEvents array. aborting save operation`);
+                break;
+              }
+              fixerupperData.settings.analytics.twitch.permittedEvents.push(event);
+            } else {
+              const index = fixerupperData.settings.analytics.twitch.permittedEvents.indexOf(event);
+              if (index === -1) {
+                console.error(`event "${event}" not found in permittedEvents array. aborting save operation`);
+                break;
+              }
+              fixerupperData.settings.analytics.twitch.permittedEvents.splice(index, 1);
+            }
+            const permittedEventsStr = JSON.stringify(fixerupperData.settings.analytics.twitch.permittedEvents);
+            const [save, saveErr] = await fixerupperAttempt(
+              SAMMI.saveIni(
+                fixerupperData.INI_DATA_PATH,
+                "settings",
+                "post_twitch_analytics_events",
+                permittedEventsStr,
+                "string",
+              ),
+            );
+            if (saveErr) throw new Error("Failed to save post_twitch_analytics_events");
+            fixerupperFillPostAnalyticsTwitchEvents(
+              fixerupperData.twitch.EVENTSUB_SUBSCRIPTIONS,
+              fixerupperData.settings.analytics.twitch.permittedEvents,
+            );
+            break;
+          }
+        }
+      });
+    }
+
+    for (const link of links) {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+      });
+    }
+
+    await pollTwitchValidToken();
+    testTriggersContent.style.display = "";
+
+    testTriggersSelect.addEventListener("change", (e) => {
+      const option = e.target.value;
+      toggleForm(option);
+      testTriggersActiveForm = option;
+    });
+    for (const form of testTriggersForms) {
+      form.addEventListener("submit", (e) => {
+        parseFormSubmission(e);
+      });
+    }
+
+    async function parseFormSubmission(e) {
+      e.preventDefault();
+      const formDataRaw = new FormData(e.target);
+      const formData = Object.fromEntries(formDataRaw);
+      const formType = e.target.dataset.testtrigger;
+
+      //[FixerUpperTestTriggerHelperScript]
+
+      switch (formType) {
+        //[FixerUpperTestTriggerFormSubmissions]
+        default: {
+          console.log("Unknown form submission.", e);
+          break;
+        }
+      }
+    }
+    function toggleForm(formid) {
+      for (const form of testTriggersForms) {
+        if (form.dataset.testtrigger === formid) {
+          form.style.display = "";
+          continue;
+        }
+        form.style.display = "none";
+      }
+    }
+    function pollTwitchValidToken() {
+      return new Promise((resolve, reject) => {
+        setInterval(() => {
+          if (!window.fixerupperData?.twitch?.token) return;
+          if (window.fixerupperData.twitch.token === null) return;
+          resolve();
+        }, 100);
+      });
+    }
+    async function versionCheck() {
+      const res = await fetch("https://landie.land/shop/sammi-extensions/fixer_upper_info.json");
+      if (!res.ok) console.error("[FixerUpper] Failed to get info from remote", res);
+      const resJson = await res.json();
+      if (!resJson.version) {
+        console.error("[FixerUpper] No version in response", resJson);
+        return;
+      }
+      if (extVersion === resJson.version) return;
+      if (!resJson.versionSummaryHeader) {
+        console.error("[FixerUpper] No versionSummaryHeader in response", resJson);
+        return;
+      }
+      if (!resJson.versionSummaryBody) {
+        console.error("[FixerUpper] No versionSummaryBody in response", resJson);
+        return;
+      }
+
+      const modal = document.querySelector("#fixerupper-new-version-modal");
+      const modalTitle = modal.querySelector(".modal-title");
+      const modalBody = modal.querySelector(".modal-body");
+      const updateAlert = document.querySelector('.fixerupper-new-version-alert')
+
+      modalTitle.textContent = resJson.versionSummaryHeader;
+      modalBody.textContent = resJson.versionSummaryBody;
+
+      updateAlert.style.display = "flex";
+    }
+  });
+</script>

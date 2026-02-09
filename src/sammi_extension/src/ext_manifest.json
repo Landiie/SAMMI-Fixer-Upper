@@ -1,0 +1,11 @@
+{
+  "name": "Fixer Upper",
+  "info": "Improve/Override (broken) SAMMI features for a stable experience.",
+  "version": "1.0.0",
+  "deck_config": {
+    "extension_triggers": ["FixerUpperDev Install"],
+    "extension_assets": "",
+    "bridge": true,
+    "sammi_version": "2025.2.0"
+  }
+}

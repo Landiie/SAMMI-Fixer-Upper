@@ -1,0 +1,24 @@
+{
+  "name": "sammi-fixer-upper",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "build-lite": "node compile_ext_file.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Landiie/SAMMI-Fixer-Upper.git"
+  },
+  "author": "Landie",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/Landiie/SAMMI-Fixer-Upper/issues"
+  },
+  "homepage": "https://github.com/Landiie/SAMMI-Fixer-Upper#readme",
+  "description": "",
+  "type": "module",
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}

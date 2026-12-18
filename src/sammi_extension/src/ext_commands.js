@@ -1,1 +1,4 @@
-fixerupperMain();
+// fixerupperMain();
+{
+    const CMD_PREFIX = "#"
+}

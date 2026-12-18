@@ -177,44 +177,44 @@ const fetchExternal = async () => {
   let [extStr, extStrErr] = await attempt(fs.readFile(EXT_EXTERNAL_PATH, "utf-8"));
   if (extStrErr) throw new Error("Failed to read base ext insert_external", { cause: extStrErr });
 
-  const testTriggersFormSubmissionSnippet = await getTestTriggerFormSubmissionSnippet();
+  // const testTriggersFormSubmissionSnippet = await getTestTriggerFormSubmissionSnippet();
 
-  const testTriggersFormSubmissionStart =
-    extStr.indexOf(TEST_TRIGGER_FORM_SUBMISSIONS_TARGET_STR) + TEST_TRIGGER_FORM_SUBMISSIONS_TARGET_STR.length;
+  // const testTriggersFormSubmissionStart =
+  //   extStr.indexOf(TEST_TRIGGER_FORM_SUBMISSIONS_TARGET_STR) + TEST_TRIGGER_FORM_SUBMISSIONS_TARGET_STR.length;
 
-  const testTriggersFormSubmissionFirstHalf = extStr.slice(0, testTriggersFormSubmissionStart);
-  const testTriggersFormSubmissionSecondHalf = extStr.slice(testTriggersFormSubmissionStart);
+  // const testTriggersFormSubmissionFirstHalf = extStr.slice(0, testTriggersFormSubmissionStart);
+  // const testTriggersFormSubmissionSecondHalf = extStr.slice(testTriggersFormSubmissionStart);
 
-  extStr =
-    testTriggersFormSubmissionFirstHalf + testTriggersFormSubmissionSnippet + testTriggersFormSubmissionSecondHalf;
+  // extStr =
+  //   testTriggersFormSubmissionFirstHalf + testTriggersFormSubmissionSnippet + testTriggersFormSubmissionSecondHalf;
 
-  const testTriggers = await getTestTriggers();
+  // const testTriggers = await getTestTriggers();
 
-  const testTriggersStart = extStr.indexOf(TEST_TRIGGERS_TARGET_STR) + TEST_TRIGGERS_TARGET_STR.length;
+  // const testTriggersStart = extStr.indexOf(TEST_TRIGGERS_TARGET_STR) + TEST_TRIGGERS_TARGET_STR.length;
 
-  const testTriggersFirstHalf = extStr.slice(0, testTriggersStart);
-  const testTriggersSecondHalf = extStr.slice(testTriggersStart);
+  // const testTriggersFirstHalf = extStr.slice(0, testTriggersStart);
+  // const testTriggersSecondHalf = extStr.slice(testTriggersStart);
 
-  extStr = testTriggersFirstHalf + testTriggers + testTriggersSecondHalf;
+  // extStr = testTriggersFirstHalf + testTriggers + testTriggersSecondHalf;
 
-  const testTriggerForms = await getTestTriggerForms();
+  // const testTriggerForms = await getTestTriggerForms();
 
-  const testTriggerFormsStart = extStr.indexOf(TEST_TRIGGER_FORMS_TARGET_STR) + TEST_TRIGGER_FORMS_TARGET_STR.length;
+  // const testTriggerFormsStart = extStr.indexOf(TEST_TRIGGER_FORMS_TARGET_STR) + TEST_TRIGGER_FORMS_TARGET_STR.length;
 
-  const testTriggerFormsFirstHalf = extStr.slice(0, testTriggerFormsStart);
-  const testTriggerFormsSecondHalf = extStr.slice(testTriggerFormsStart);
+  // const testTriggerFormsFirstHalf = extStr.slice(0, testTriggerFormsStart);
+  // const testTriggerFormsSecondHalf = extStr.slice(testTriggerFormsStart);
 
-  extStr = testTriggerFormsFirstHalf + testTriggerForms + testTriggerFormsSecondHalf;
+  // extStr = testTriggerFormsFirstHalf + testTriggerForms + testTriggerFormsSecondHalf;
 
-  const testTriggerHelperScript = await getTestTriggerHelperScript();
+  // const testTriggerHelperScript = await getTestTriggerHelperScript();
 
-  const testTriggerHelperScriptStart =
-    extStr.indexOf(TEST_TRIGGER_HELPER_SCRIPT_TARGET_STR) + TEST_TRIGGER_HELPER_SCRIPT_TARGET_STR.length;
+  // const testTriggerHelperScriptStart =
+  //   extStr.indexOf(TEST_TRIGGER_HELPER_SCRIPT_TARGET_STR) + TEST_TRIGGER_HELPER_SCRIPT_TARGET_STR.length;
 
-  const testTriggerHelperScriptFirstHalf = extStr.slice(0, testTriggerHelperScriptStart);
-  const testTriggerHelperScriptSecondHalf = extStr.slice(testTriggerHelperScriptStart);
+  // const testTriggerHelperScriptFirstHalf = extStr.slice(0, testTriggerHelperScriptStart);
+  // const testTriggerHelperScriptSecondHalf = extStr.slice(testTriggerHelperScriptStart);
 
-  extStr = testTriggerHelperScriptFirstHalf + testTriggerHelperScript + testTriggerHelperScriptSecondHalf;
+  // extStr = testTriggerHelperScriptFirstHalf + testTriggerHelperScript + testTriggerHelperScriptSecondHalf;
 
   return extStr;
 };
@@ -328,26 +328,26 @@ const compileScript = async () => {
   let [scriptStr, scriptStrErr] = await attempt(fs.readFile(EXT_SCRIPT_PATH, "utf-8"));
   if (scriptStrErr) throw new Error("Failed to read base ext insert_script", { cause: scriptStrErr });
 
-  const twitchTriggers = await getTwitchTriggerScripts();
+  // const twitchTriggers = await getTwitchTriggerScripts();
 
-  const twitchTriggersStart = scriptStr.indexOf(TWITCH_TRIGGERS_TARGET_STR) + TWITCH_TRIGGERS_TARGET_STR.length;
+  // const twitchTriggersStart = scriptStr.indexOf(TWITCH_TRIGGERS_TARGET_STR) + TWITCH_TRIGGERS_TARGET_STR.length;
 
-  const twitchTriggersFirstHalf = scriptStr.slice(0, twitchTriggersStart);
-  const twitchTriggersSecondHalf = scriptStr.slice(twitchTriggersStart);
+  // const twitchTriggersFirstHalf = scriptStr.slice(0, twitchTriggersStart);
+  // const twitchTriggersSecondHalf = scriptStr.slice(twitchTriggersStart);
 
-  scriptStr = twitchTriggersFirstHalf + twitchTriggers + twitchTriggersSecondHalf;
+  // scriptStr = twitchTriggersFirstHalf + twitchTriggers + twitchTriggersSecondHalf;
 
-  const twitchEventsubSubscriptions = await getTwitchEventsubSubscriptionsSnippet();
+  // const twitchEventsubSubscriptions = await getTwitchEventsubSubscriptionsSnippet();
 
-  const twitchEventsubSubscriptionsStart =
-    scriptStr.indexOf(TWITCH_EVENTSUB_SUBSCRIPTIONS_TARGET_STR) + TWITCH_EVENTSUB_SUBSCRIPTIONS_TARGET_STR.length;
-  const twitchEventsubSubscriptionsFirstHalf = scriptStr.slice(0, twitchEventsubSubscriptionsStart);
-  const twitchEventsubSubscriptionsSecondHalf = scriptStr.slice(twitchEventsubSubscriptionsStart);
+  // const twitchEventsubSubscriptionsStart =
+  //   scriptStr.indexOf(TWITCH_EVENTSUB_SUBSCRIPTIONS_TARGET_STR) + TWITCH_EVENTSUB_SUBSCRIPTIONS_TARGET_STR.length;
+  // const twitchEventsubSubscriptionsFirstHalf = scriptStr.slice(0, twitchEventsubSubscriptionsStart);
+  // const twitchEventsubSubscriptionsSecondHalf = scriptStr.slice(twitchEventsubSubscriptionsStart);
 
-  scriptStr =
-    twitchEventsubSubscriptionsFirstHalf + twitchEventsubSubscriptions + twitchEventsubSubscriptionsSecondHalf;
+  // scriptStr =
+  //   twitchEventsubSubscriptionsFirstHalf + twitchEventsubSubscriptions + twitchEventsubSubscriptionsSecondHalf;
 
-  scriptStr = scriptStr.replace('[FixerUpperAnalyticsUrl]', ANALYTICS_URL)
+  // scriptStr = scriptStr.replace('[FixerUpperAnalyticsUrl]', ANALYTICS_URL)
 
   return scriptStr;
 };
